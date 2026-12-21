@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kệ Truyện</title>
+<style>
+:root{color-scheme:dark;--bg:#1b1c22;--fg:#fff;--mute:#8b8d99;--chip:#44464f;--ac:#6c63ff;--glass:rgba(16,17,22,.68);--edge:rgba(255,255,255,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 Poppins,-apple-system,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit;border:0;background:var(--chip);border-radius:12px;padding:9px 14px}
+main{max-width:720px;margin:auto;padding:0 14px calc(110px + env(safe-area-inset-bottom))}
+h1{font-size:1.2rem;text-align:center;margin:0;padding:16px 0}
+.top,.tabs{backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);background:var(--glass);border:1px solid var(--edge)}
+.top{position:sticky;top:0;z-index:2;margin:0 -14px 14px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;display:flex;border-width:0 0 1px}
+.top a{flex:1;text-align:center;color:var(--mute);padding:8px 0;border-radius:12px;font-size:.75rem}
+.top a b{display:block;font-size:1rem}
+.top a.on{background:var(--ac);color:#fff}
+.tabs{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:4px;padding:5px;border-radius:99px;box-shadow:0 8px 24px #0006,inset 0 1px 0 var(--edge)}
+.tabs a{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:40px;padding:0 12px;border-radius:99px;color:var(--mute);font-size:.78rem;font-weight:600;white-space:nowrap}
+.tabs svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs span{display:none}
+.tabs a.on{color:#fff;background:var(--ac)}
+.tabs a.on span{display:inline}
+.hero{display:block;position:relative;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.hero img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero b{position:absolute;inset:auto 0 0;padding:40px 16px 14px;font-size:1.15rem;background:linear-gradient(transparent,#000c)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 12px}
+.card{position:relative;min-width:0}
+.cov{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:var(--chip)}
+.up{position:absolute;top:8px;left:8px;background:var(--ac);border-radius:6px;padding:0 7px;font-size:.75rem;font-weight:700}
+.name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:7px 0}
+.chip{display:inline-block;background:var(--chip);border-radius:6px;padding:2px 8px;font-size:.75rem;font-weight:700;margin-right:5px}
+small{color:var(--mute)}
+.seg{display:flex;border-bottom:1px solid var(--chip);margin-bottom:16px}
+.seg a{flex:1;text-align:center;padding:12px 0;color:var(--mute);font-weight:600}
+.seg a.on{color:#fff;border-bottom:3px solid #fff}
+.lang button{margin-right:8px;padding:4px 14px}.lang .on{background:var(--ac)}
+.rank{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.rank .cov{width:96px}.rank>b{font-size:1.6rem;color:var(--mute);width:32px;text-align:center}.rank div{flex:1;min-width:0}
+.ch{display:block;padding:12px 0;border-bottom:1px solid var(--chip)}
+form{display:flex;gap:8px;margin-bottom:16px}input{flex:1;min-width:0}
+.pages img{width:100%;margin:auto;min-height:200px}
+.nav{display:flex;justify-content:space-between;padding:14px 0;gap:8px}
+.nav a{background:var(--chip);border-radius:20px;padding:8px 14px}
+/* kính mờ */
+:root{--glass:rgba(255,255,255,.09);--edge:rgba(255,255,255,.2)}
+body{min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 8% 10%,#3b5bdb,transparent 45%),radial-gradient(circle at 95% 40%,#8b2fc9,transparent 45%),radial-gradient(circle at 30% 100%,#0f8f9e,transparent 50%),var(--bg)}
+.top,.tabs,button,input,.chip,.nav a,.ch,.rank,.card,.seg{background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 24px #0004;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.top{top:calc(8px + env(safe-area-inset-top));margin:8px 0 14px;padding:6px;border-radius:24px}
+.top a{border-radius:18px}
+button,input,.nav a{border-radius:99px}
+.card{display:block;padding:6px 6px 10px;border-radius:20px}
+.cov{border-radius:15px}
+.up{top:12px;left:12px;border-radius:99px}
+.rank,.ch{padding:10px 14px;border-radius:22px;margin-bottom:10px}
+.seg{border-radius:99px;padding:4px}
+.seg a,.seg a.on{border:0;border-radius:99px;padding:8px 0}
+.seg a.on,.lang .on,.top a.on,.tabs a.on{background:rgba(120,112,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.hero{border:1px solid var(--edge);border-radius:26px}
+small{color:#b9bbcb}
+@media(max-width:400px){.grid{gap:10px 8px}}
+@media(prefers-reduced-transparency:reduce){.top,.tabs,button,input,.chip,.nav a,.ch,.rank,.card,.seg{background:#2b2d36;backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* hiệu ứng bấm */
+.tabs a,.top a,.seg a,.card,.rank,.ch,.hero,.nav a,a.chip,button{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;transition:scale .45s cubic-bezier(.3,2,.5,1),filter .3s}
+.pressed{scale:.93;filter:brightness(1.2);background-image:radial-gradient(circle at var(--x) var(--y),rgba(255,255,255,.4),transparent 75%)!important;transition:scale .12s ease-out,filter .12s!important}
+.rank.pressed,.ch.pressed,.hero.pressed{scale:.97}
+.tabs a.pressed,.top a.pressed,button.pressed{scale:1.12}
+@media(prefers-reduced-motion:reduce){.pressed{scale:1!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs"><a href="#/" aria-label="Cập nhật"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Cập nhật</span></a><a href="#/hot" aria-label="Hot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 2 3 4 2-2 2-6 1-9z"/></svg><span>Hot</span></a><a href="#/search" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20"/></svg><span>Tìm kiếm</span></a><a href="#/shelf" aria-label="Tủ truyện"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>Tủ truyện</span></a></nav>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const img=u=>'/img?u='+encodeURIComponent(u);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const safe=['safe','suggestive'];
+let lang=load('lang','vi'), run=0;
+async function api(path,params={}){
+  const q=new URLSearchParams();
+  for(const [k,v] of Object.entries(params)) [].concat(v).forEach(x=>q.append(k,x));
+  const r=await fetch('/api'+path+'?'+q);
+  if(!r.ok) throw Error(r.status);
+  return r.json();
+}
+const title=m=>m.attributes.title.vi||m.attributes.title.en||Object.values(m.attributes.title)[0];
+const cover=(m,size=256)=>{const c=m.relationships.find(r=>r.type==='cover_art');return c?.attributes?img(`https://uploads.mangadex.org/covers/${m.id}/${c.attributes.fileName}.${size}.jpg`):''};
+const mangas=p=>api('/manga',{limit:30,'includes[]':['cover_art','author'],'contentRating[]':safe,'availableTranslatedLanguage[]':lang,hasAvailableChapters:'true',...p}).then(r=>r.data);
+async function follows(list){
+  if(!list.length) return {};
+  const r=await api('/statistics/manga',{'manga[]':list.map(m=>m.id)});
+  return r.statistics;
+}
+const num=n=>n>999?(n/1000).toFixed(1)+'K':n??0;
+const card=(m,chip='',extra='')=>`<a class="card" href="#/manga/${m.id}"><img class="cov" loading="lazy" alt="" src="${cover(m)}">${chip?'<i class="up">UP</i>':''}<div class="name">${esc(title(m))}</div>${chip?`<span class="chip">${esc(chip)}</span>`:''}<small>${extra}</small></a>`;
+const langs=()=>'<div class="lang">'+[['vi','VIE'],['en','ENG']].map(([v,t])=>`<button data-lang="${v}" class="${v===lang?'on':''}">${t}</button>`).join('')+'</div>';
+
+async function updates(offsetDay,show){
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6+i);return d});
+  const sel=offsetDay===undefined?6:+offsetDay, start=days[sel], end=new Date(+start+864e5);
+  const top='<div class="top">'+days.map((d,i)=>`<a class="${i===sel?'on':''}" href="#/day/${i}">${d.getDate()}/${d.getMonth()+1}<b>${['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]}</b></a>`).join('')+'</div>'+langs();
+  show(top+'<p>Đang tải…</p>');
+  const latest=new Map();
+  for(let offset=0;offset<300;offset+=100){
+    const r=await api('/chapter',{limit:100,offset,'translatedLanguage[]':lang,'contentRating[]':safe,createdAtSince:start.toISOString().slice(0,19),'order[createdAt]':'asc',includeExternalUrl:0});
+    for(const c of r.data){
+      if(new Date(c.attributes.createdAt)>=end) continue;
+      const id=c.relationships.find(x=>x.type==='manga')?.id;
+      if(id) latest.set(id,c.attributes.chapter||'Oneshot');
+    }
+    if(offset+100>=r.total||new Date(r.data.at(-1)?.attributes.createdAt)>=end) break;
+  }
+  const ids=[...latest.keys()].slice(-60);
+  if(!ids.length) return show(top+'<p>Ngày này chưa có chương mới. Chọn ngày khác.</p>');
+  const list=await mangas({limit:60,'ids[]':ids}), st=await follows(list);
+  list.sort((a,b)=>(st[b.id]?.follows||0)-(st[a.id]?.follows||0));
+  const [first,...rest]=list;
+  show(top+(first?`<a class="hero" href="#/manga/${first.id}"><img alt="" src="${cover(first,512)}"><b>${esc(title(first))}</b></a>`:'')+'<div class="grid">'+rest.map(m=>card(m,'#'+latest.get(m.id),num(st[m.id]?.follows))).join('')+'</div>');
+}
+
+async function ranking(tab='top',show){
+  const since=new Date(Date.now()-180*864e5).toISOString().slice(0,19);
+  const extra={top:{},trend:{createdAtSince:since},done:{'status[]':'completed'}}[tab];
+  const list=await mangas({'order[followedCount]':'desc',...extra}), st=await follows(list);
+  show('<h1>Bảng xếp hạng</h1>'+langs()+'<div class="seg">'+[['top','Hot nhất'],['trend','Đang lên'],['done','Hoàn thành']].map(([k,t])=>`<a class="${k===tab?'on':''}" href="#/hot/${k}">${t}</a>`).join('')+'</div>'+list.map((m,i)=>`<a class="rank" href="#/manga/${m.id}"><img class="cov" loading="lazy" alt="" src="${cover(m)}"><b>${i+1}</b><div><strong>${esc(title(m))}</strong><br><small>${esc(m.relationships.find(r=>r.type==='author')?.attributes?.name)}</small><p>${m.attributes.availableTranslatedLanguages.slice(0,3).map(l=>`<span class="chip">${esc(String(l).toUpperCase())}</span>`).join('')}</p><small>♥ ${num(st[m.id]?.follows)}</small></div></a>`).join(''));
+}
+
+async function feed(id){
+  let all=[],offset=0,r;
+  do{
+    r=await api(`/manga/${id}/feed`,{limit:500,offset,'translatedLanguage[]':lang,'order[volume]':'asc','order[chapter]':'asc','includes[]':'scanlation_group','contentRating[]':safe,includeExternalUrl:0});
+    all.push(...r.data);offset+=500;
+  }while(offset<r.total);
+  return all;
+}
+const chName=c=>c.attributes.chapter?'Chương '+c.attributes.chapter:'Oneshot';
+const group=c=>c.relationships.filter(r=>r.type==='scanlation_group').map(g=>g.attributes?.name).join(', ')||'Không rõ nhóm';
+
+async function route(){
+  const me=++run, [,page='',a,b]=location.hash.split('/');
+  const show=h=>{if(me===run) app.innerHTML=h};
+  const tab={hot:'#/hot',search:'#/search',shelf:'#/shelf'}[page]||'#/';
+  document.querySelectorAll('.tabs a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')===tab));
+  show('<p>Đang tải…</p>');scrollTo(0,0);
+  try{
+    if(page==='hot') await ranking(a,show);
+    else if(page==='search'){
+      const q=decodeURIComponent(a||'');
+      const list=await mangas(q?{title:q}:{'order[latestUploadedChapter]':'desc'});
+      show(`<h1>Tìm kiếm</h1><form><input name="q" placeholder="Tên truyện" value="${esc(q)}"><button>Tìm</button></form>${langs()}<br><div class="grid">${list.map(m=>card(m)).join('')}</div>${list.length?'':'<p>Không tìm thấy. Thử tên tiếng Anh.</p>'}`);
+    }else if(page==='shelf'){
+      const ids=load('shelf',[]);
+      const list=ids.length?(await api('/manga',{limit:100,'ids[]':ids.slice(-100),'includes[]':'cover_art','contentRating[]':safe})).data:[];
+      show('<h1>Tủ truyện</h1><div class="grid">'+list.map(m=>card(m)).join('')+'</div>'+(list.length?'':'<p>Mở một truyện rồi bấm “Lưu vào tủ”.</p>'));
+    }else if(page==='manga'){
+      const [{data:m},chs]=await Promise.all([api('/manga/'+a,{'includes[]':['cover_art','author']}),feed(a)]);
+      const last=load('read:'+a+lang), d=m.attributes.description, has=load('shelf',[]).includes(a);
+      show(`<h1>${esc(title(m))}</h1><img class="cov" style="width:180px;margin:auto" alt="" src="${cover(m)}"><p>${esc((d.vi||d.en||'').split('\n---')[0])}</p><button data-shelf="${esc(a)}">${has?'Bỏ khỏi tủ':'Lưu vào tủ'}</button> ${last?`<a class="chip" href="#/read/${a}/${last}">Đọc tiếp</a>`:''}<br><br>${langs()}`+(chs.map(c=>`<a class="ch" href="#/read/${a}/${c.id}">${esc(chName(c))} ${esc(c.attributes.title)}<br><small>${esc(group(c))}</small></a>`).join('')||'<p>Chưa có chương cho ngôn ngữ này.</p>')+'<p><small>Nguồn: MangaDex</small></p>');
+    }else if(page==='read'){
+      const [chs,s]=await Promise.all([feed(a),api('/at-home/server/'+b)]);
+      const i=chs.findIndex(c=>c.id===b), c=chs[i];
+      const link=(x,t)=>x?`<a href="#/read/${a}/${x.id}">${t}</a>`:'<span></span>';
+      const nav=`<div class="nav">${link(chs[i-1],'Trước')}<a href="#/manga/${a}">Mục lục</a>${link(chs[i+1],'Sau')}</div>`;
+      save('read:'+a+lang,b);
+      show(nav+`<h1>${c?esc(chName(c)):''}</h1><p><small>${c?'Nhóm dịch: '+esc(group(c)):''}. Nguồn: MangaDex</small></p><div class="pages">`+s.chapter.dataSaver.map((f,n)=>`<img loading="lazy" alt="Trang ${n+1}" src="${img(`${s.baseUrl}/data-saver/${s.chapter.hash}/${f}`)}">`).join('')+'</div>'+nav);
+    }else await updates(page==='day'?a:undefined,show);
+  }catch(e){show('<p>Không tải được dữ liệu từ MangaDex. Đợi một lát rồi tải lại trang.</p>')}
+}
+app.onclick=e=>{
+  const l=e.target.dataset.lang, id=e.target.dataset.shelf;
+  if(l){lang=l;save('lang',l);route()}
+  if(id){const s=load('shelf',[]);save('shelf',s.includes(id)?s.filter(x=>x!==id):[...s,id]);route()}
+};
+app.onsubmit=e=>{e.preventDefault();location.hash='/search/'+encodeURIComponent(e.target.q.value.trim())};
+onhashchange=route;
+route();
+const PRESS='.tabs a,.top a,.seg a,.card,.rank,.ch,.hero,.nav a,a.chip,button';
+document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest(PRESS); if(!el) return;
+  const r=el.getBoundingClientRect();
+  el.style.setProperty('--x',e.clientX-r.left+'px');
+  el.style.setProperty('--y',e.clientY-r.top+'px');
+  el.classList.add('pressed');
+  const off=()=>{setTimeout(()=>el.classList.remove('pressed'),100);removeEventListener('pointerup',off);removeEventListener('pointercancel',off)};
+  addEventListener('pointerup',off);addEventListener('pointercancel',off);
+});
+</script>
+</body>
+</html>
